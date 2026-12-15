@@ -196,6 +196,9 @@ app.initializers.add('ekumanov/flarum-ext-inline-audio', () => {
         barDownload.setAttribute('download', name);
         barDownload.setAttribute('aria-label', 'Download ' + name);
         bar.hidden = false;
+        // The ResizeObserver callback skips a hidden bar, so a composer opened
+        // or resized since the bar was closed left a stale offset behind.
+        adjustBarForComposer();
         updateMediaSession(name);
         if (app.forum.attribute('ekumanov-inline-audio.autoPlay') !== false) playBar();
     }
