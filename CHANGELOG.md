@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.10.6] - 2026-12-30
+
+### Fixed
+- With automatic playback off, the volume can be set before pressing play. The player used `preload="none"`, and Chrome keeps the volume button disabled until something has loaded. It now loads the track's metadata when the track is opened, so its length shows too. Nothing loads until a track is clicked.
+
+## [2.10.5] - 2026-12-15
+
+### Fixed
+- The player no longer covers the composer when a track starts after the composer was opened, minimized or resized while the player was closed.
+
 ## [2.10.4] - 2026-09-24
 
 ### Fixed
