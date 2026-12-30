@@ -31,7 +31,8 @@ app.initializers.add('ekumanov/flarum-ext-inline-audio', () => {
 
         barAudio = document.createElement('audio');
         barAudio.controls = true;
-        barAudio.preload = 'none';
+        // With 'none', Chrome keeps the volume button disabled until playback starts.
+        barAudio.preload = 'metadata';
 
         barDownload = document.createElement('a');
         barDownload.className = 'pc-player-bar-download';
